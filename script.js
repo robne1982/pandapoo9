@@ -12,7 +12,7 @@
 
   // Tickets. Add your own seats and perks to these lists.
   const seats = ['Sofa, under the dog', 'Sofa, the crumb end', 'Floor, near a sock', 'Behind a tall panda', 'The stairs, facing away', 'Inside the toy box', 'Kitchen, listen through the wall', 'Beanbag you can never leave', 'Armchair (Grandad is in it)'];
-  const perks = ['One (1) popcorn', 'Half a biscuit', 'A firm handshake', 'Somebody else’s drink', 'Bamboo, slightly chewed', 'Unlimited blinking', 'A wave from The Nose'];
+  const perks = ['One (1) popcorn', 'Half a biscuit', 'A firm handshake', 'Somebody else’s drink', 'Bamboo, slightly chewed', 'Unlimited blinking', 'A wave from Space Donkey'];
   const showName = () => { $('nm').textContent = $('who').value.trim() || 'Very Important Panda'; };
   $('who').addEventListener('input', showName);
   $('tf').addEventListener('submit', e => {
@@ -23,7 +23,7 @@
   });
 
   // The button
-  const warnings = ['We said do not.', 'That was all the popcorn. All of it.', 'Mission control is now standing in butter.', 'Please stop. The Nose is allergic to salt.', 'You are now Captain Popcorn. Nobody wanted this.', 'Nine. Of course you pressed it nine times.'];
+  const warnings = ['We said do not.', 'That was all the popcorn. All of it.', 'Mission control is now standing in butter.', 'Please stop. Scarlet is allergic to salt.', 'You are now Captain Popcorn. Nobody wanted this.', 'Nine. Of course you pressed it nine times.'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let presses = 0, audio;
 
