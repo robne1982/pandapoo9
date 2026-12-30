@@ -23,28 +23,27 @@
   });
 
   // The button
-  const warnings = ['We said do not.', 'That was the ship’s toilet. It was full.', 'Mission control can smell it from here.', 'Please stop. The Nose is very sensitive.', 'You are now captain of the poo.', 'Nine. Of course you pressed it nine times.'];
+  const warnings = ['We said do not.', 'That was all the popcorn. All of it.', 'Mission control is now standing in butter.', 'Please stop. The Nose is allergic to salt.', 'You are now Captain Popcorn. Nobody wanted this.', 'Nine. Of course you pressed it nine times.'];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
   let presses = 0, audio;
 
-  function parp() {
+  // A handful of pops, each a quick rising blip
+  function pops() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     audio = audio || new AC();
     audio.resume();
-    const t = audio.currentTime, len = 0.45 + Math.random() * 0.6;
-    const osc = audio.createOscillator(), wob = audio.createOscillator(), depth = audio.createGain(), low = audio.createBiquadFilter(), vol = audio.createGain();
-    osc.type = 'sawtooth';
-    osc.frequency.setValueAtTime(95 + Math.random() * 50, t);
-    osc.frequency.exponentialRampToValueAtTime(48, t + len);
-    wob.type = 'square'; wob.frequency.value = 22 + Math.random() * 14; depth.gain.value = 26;
-    low.type = 'lowpass'; low.frequency.value = 620;
-    vol.gain.setValueAtTime(0.0001, t);
-    vol.gain.exponentialRampToValueAtTime(0.35, t + 0.03);
-    vol.gain.exponentialRampToValueAtTime(0.0001, t + len);
-    wob.connect(depth).connect(osc.frequency);
-    osc.connect(low).connect(vol).connect(audio.destination);
-    osc.start(t); wob.start(t); osc.stop(t + len); wob.stop(t + len);
+    for (let i = 0; i < 14; i++) {
+      const t = audio.currentTime + Math.random() * 0.9, osc = audio.createOscillator(), vol = audio.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(260 + Math.random() * 240, t);
+      osc.frequency.exponentialRampToValueAtTime(900 + Math.random() * 500, t + 0.06);
+      vol.gain.setValueAtTime(0.0001, t);
+      vol.gain.exponentialRampToValueAtTime(0.22, t + 0.008);
+      vol.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+      osc.connect(vol).connect(audio.destination);
+      osc.start(t); osc.stop(t + 0.09);
+    }
   }
 
   function rain() {
@@ -54,16 +53,16 @@
       s.setAttribute('class', 'drop');
       s.setAttribute('aria-hidden', 'true');
       s.style.cssText = `width:${28 + Math.random() * 60}px;left:${Math.random() * 96}vw;animation-duration:${1.3 + Math.random() * 1.8}s;animation-delay:${Math.random() * 0.7}s;--r:${Math.random() * 720 - 360}deg`;
-      s.innerHTML = '<use href="#poo"/>';
+      s.innerHTML = '<use href="#popcorn"/>';
       s.addEventListener('animationend', () => s.remove());
       document.body.append(s);
     }
   }
 
-  $('flush').addEventListener('click', () => {
+  $('button').addEventListener('click', () => {
     presses++;
     $('warn').textContent = presses === 9 ? warnings[5] : warnings[(presses - 1) % 5];
-    parp();
+    pops();
     rain();
   });
 }
